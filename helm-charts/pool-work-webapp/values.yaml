@@ -1,11 +1,11 @@
-# Default values for pool-work-webapp.
+# Default values for stratum-work-webapp.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
 replicaCount: 1
 
 image:
-  repository: bboerst/pool-work-webapp
+  repository: bboerst/stratum-work-webapp
   tag: ""
   pullPolicy: IfNotPresent
 
@@ -134,7 +134,7 @@ ingress:
 
 persistence:
   enabled: false
-  ## pool-work-webapp data Persistent Volume Storage Class
+  ## stratum-work-webapp data Persistent Volume Storage Class
   ## If defined, storageClassName: <storageClass>
   ## If set to "-", storageClassName: "", which disables dynamic provisioning
   ## If undefined (the default) or set to null, no storageClassName spec is
@@ -153,9 +153,9 @@ persistence:
   size: 1Gi
 
   tls: []
-  #  - secretName: pool-work-webapp-tls
+  #  - secretName: stratum-work-webapp-tls
   #    hosts:
-  #      - pool-work-webapp.local
+  #      - stratum-work-webapp.local
 
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious

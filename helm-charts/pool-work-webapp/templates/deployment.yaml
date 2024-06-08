@@ -2,14 +2,14 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: {{ template "pool-work-webapp.name" . }}
-    chart: {{ template "pool-work-webapp.chart" . }}
+    app: {{ template "stratum-work-webapp.name" . }}
+    chart: {{ template "stratum-work-webapp.chart" . }}
     heritage: {{ .Release.Service }}
-    {{ .Values.componentLabelKeyOverride | default "app.kubernetes.io/component" }}: pool-work-webapp
+    {{ .Values.componentLabelKeyOverride | default "app.kubernetes.io/component" }}: stratum-work-webapp
     {{- if .Values.deploymentLabels }}
 {{ toYaml .Values.deploymentLabels | indent 4 }}
     {{- end }}
-  name: {{ template "pool-work-webapp.fullname" . }}
+  name: {{ template "stratum-work-webapp.fullname" . }}
 spec:
   replicas: {{ .Values.replicaCount }}
   strategy:
@@ -21,9 +21,9 @@ spec:
     {{- end }}
   selector:
     matchLabels:
-      app: {{ template "pool-work-webapp.name" . }}
+      app: {{ template "stratum-work-webapp.name" . }}
     {{- if .Values.useComponentLabel }}
-      {{ .Values.componentLabelKeyOverride | default "app.kubernetes.io/component" }}: pool-work-webapp
+      {{ .Values.componentLabelKeyOverride | default "app.kubernetes.io/component" }}: stratum-work-webapp
     {{- end }}
   template:
     metadata:
@@ -37,9 +37,9 @@ spec:
       {{- end }}
       {{- end }}
       labels:
-        app: {{ template "pool-work-webapp.name" . }}
+        app: {{ template "stratum-work-webapp.name" . }}
         component: "{{ .Values.name }}"
-        {{ .Values.componentLabelKeyOverride | default "app.kubernetes.io/component" }}: pool-work-webapp
+        {{ .Values.componentLabelKeyOverride | default "app.kubernetes.io/component" }}: stratum-work-webapp
         {{- if .Values.podLabels }}
 {{ toYaml .Values.podLabels | indent 8 }}
         {{- end }}
@@ -48,7 +48,7 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
     {{- end }}
-      serviceAccountName: {{ template "pool-work-webapp.serviceAccountName" . }}
+      serviceAccountName: {{ template "stratum-work-webapp.serviceAccountName" . }}
       {{- if .Values.hostAliases }}
       hostAliases:
         {{- range .Values.hostAliases }}
@@ -111,4 +111,4 @@ spec:
           emptyDir: {}
         - name: config
           configMap:
-            name: {{ template "pool-work-webapp.fullname" . }}-config
+            name: {{ template "stratum-work-webapp.fullname" . }}-config
